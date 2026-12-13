@@ -11,4 +11,4 @@ public static partial class Obs
 }
 "@
 
-Out-File -FilePath NetObsBindings/Obs.Version.cs -InputObject $obsVersionFile
+[System.IO.File]::WriteAllText((Join-Path $PSScriptRoot 'NetObsBindings/Obs.Version.cs'), $obsVersionFile + [Environment]::NewLine)

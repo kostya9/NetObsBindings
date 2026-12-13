@@ -156,4 +156,10 @@ public unsafe partial struct obs_source_info
 
     [NativeTypeName("void (*)(void *, obs_source_t *)")]
     public delegate* unmanaged[Cdecl]<void*, obs_source*, void> filter_add;
+
+    [NativeTypeName("const char *(*)(void *)")]
+    public delegate* unmanaged[Cdecl]<void*, sbyte*> get_dark_icon;
+
+    [NativeTypeName("const char *(*)(void *)")]
+    public delegate* unmanaged[Cdecl]<void*, sbyte*> get_light_icon;
 }
