@@ -24,4 +24,7 @@ public static unsafe partial class ObsEncoder
 
     [NativeTypeName("#define OBS_ENCODER_CAP_SCALING (1 << 5)")]
     public const int OBS_ENCODER_CAP_SCALING = (1 << 5);
+
+    [NativeTypeName("#define OBS_ENCODER_CAP_MULTITRACK_DYN_BITRATE (1 << 6)")]
+    public const int OBS_ENCODER_CAP_MULTITRACK_DYN_BITRATE = (1 << 6);
 }

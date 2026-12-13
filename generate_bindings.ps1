@@ -126,8 +126,7 @@ try {
     ".\obs-studio\libobs\graphics\matrix3.h",
     ".\obs-studio\libobs\graphics\matrix4.h",
     ".\obs-studio\libobs\graphics\plane.h",
-    ".\obs-studio\libobs\graphics\srgb.h",
-    ".\obs-studio\libobs\graphics\libnsgif\libnsgif.h"
+    ".\obs-studio\libobs\graphics\srgb.h"
  );
 
   foreach ($graphicsLibrary in $graphicsLibraries)

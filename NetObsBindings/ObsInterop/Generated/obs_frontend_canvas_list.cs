@@ -5,7 +5,7 @@ namespace ObsInterop;
 
 public partial struct obs_frontend_canvas_list
 {
-    [NativeTypeName("__AnonymousRecord_obs-frontend-api_L87_C2")]
+    [NativeTypeName("__AnonymousRecord_obs-frontend-api_L90_C2")]
     public _canvases_e__Union canvases;
 
     [StructLayout(LayoutKind.Explicit)]
@@ -16,7 +16,7 @@ public partial struct obs_frontend_canvas_list
         public darray da;
 
         [FieldOffset(0)]
-        [NativeTypeName("__AnonymousRecord_obs-frontend-api_L87_C2")]
+        [NativeTypeName("__AnonymousRecord_obs-frontend-api_L90_C2")]
         public _Anonymous_e__Struct Anonymous;
 
         [UnscopedRef]

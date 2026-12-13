@@ -13,4 +13,3 @@
 #include <graphics/matrix4.h>
 #include <graphics/plane.h>
 #include <graphics/srgb.h>
-#include <graphics/libnsgif/libnsgif.h>

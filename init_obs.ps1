@@ -1,6 +1,6 @@
 $ErrorActionPreference = "Stop"
 $BeforeLocation = Get-Location
-$GitTag = "32.0.0"
+$GitTag = "33.0.3"
 
 try {
     $ObsFolder = Join-Path $PSScriptRoot "obs-studio"
