@@ -1,3 +1,5 @@
+$ErrorActionPreference = 'Stop'
+Set-Location $PSScriptRoot
 Write-Host "--------------------------"
 Write-Host "Fetching Obs repository..."
 Write-Host "--------------------------"
