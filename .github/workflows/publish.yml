@@ -7,24 +7,31 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # required for NuGet trusted publishing (OIDC)
     defaults:
       run:
         shell: bash
-    env:
-      DEPLOY_SECRET: ${{ secrets.NUGET_TOKEN }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: Install .NET 11.0
-        uses: actions/setup-dotnet@v1
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: "11.0.x"
 
-      - name: Pack & Publish to nuget
-        shell: bash
-        run: |
-          dotnet pack ./NetObsBindings -c release -o publish /p:ContinuousIntegrationBuild=true
-          dotnet nuget push publish/*.nupkg -k ${{secrets.NUGET_TOKEN}} -s https://api.nuget.org/v3/index.json
+      - name: Pack
+        run: dotnet pack ./NetObsBindings -c release -o publish /p:ContinuousIntegrationBuild=true
+
+      - name: NuGet login (OIDC)
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: kostya9
+
+      - name: Publish to nuget
+        run: dotnet nuget push publish/*.nupkg -k ${{ steps.nuget-login.outputs.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json
