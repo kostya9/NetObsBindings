@@ -5,7 +5,7 @@ namespace ObsInterop;
 
 public partial struct obs_frontend_source_list
 {
-    [NativeTypeName("__AnonymousRecord_obs-frontend-api_L75_C2")]
+    [NativeTypeName("__AnonymousRecord_obs-frontend-api_L77_C2")]
     public _sources_e__Union sources;
 
     [StructLayout(LayoutKind.Explicit)]
@@ -16,7 +16,7 @@ public partial struct obs_frontend_source_list
         public darray da;
 
         [FieldOffset(0)]
-        [NativeTypeName("__AnonymousRecord_obs-frontend-api_L75_C2")]
+        [NativeTypeName("__AnonymousRecord_obs-frontend-api_L77_C2")]
         public _Anonymous_e__Struct Anonymous;
 
         [UnscopedRef]

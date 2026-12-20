@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.InteropServices;
 
 namespace ObsInterop;
@@ -88,6 +89,7 @@ public static unsafe partial class ObsProperties
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     [return: NativeTypeName("obs_property_t *")]
+    [Obsolete]
     public static extern obs_property* obs_properties_add_button([NativeTypeName("obs_properties_t *")] obs_properties* props, [NativeTypeName("const char *")] sbyte* name, [NativeTypeName("const char *")] sbyte* text, [NativeTypeName("obs_property_clicked_t")] delegate* unmanaged[Cdecl]<obs_properties*, obs_property*, void*, byte> callback);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]

@@ -1,0 +1,2 @@
+[NetObsBindings/ObsInterop/Generated/*.cs]
+dotnet_diagnostic.CS8981.severity = none

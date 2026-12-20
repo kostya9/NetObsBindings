@@ -166,15 +166,14 @@ public static unsafe partial class Obs
     public static extern void obs_add_safe_module([NativeTypeName("const char *")] sbyte* name);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
-    public static extern void obs_add_core_module([NativeTypeName("const char *")] sbyte* name);
-
-    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [Obsolete]
     public static extern void obs_load_all_modules();
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern void obs_module_failure_info_free([NativeTypeName("struct obs_module_failure_info *")] obs_module_failure_info* mfi);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [Obsolete]
     public static extern void obs_load_all_modules2([NativeTypeName("struct obs_module_failure_info *")] obs_module_failure_info* mfi);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -185,6 +184,25 @@ public static unsafe partial class Obs
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern void obs_find_modules2([NativeTypeName("obs_find_module_callback2_t")] delegate* unmanaged[Cdecl]<void*, obs_module_info2*, void> callback, void* param1);
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [return: NativeTypeName("bool")]
+    public static extern byte obs_load_core_modules();
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void obs_load_plugins([NativeTypeName("struct obs_runtime_module_info *")] obs_runtime_module_info* info, [NativeTypeName("struct obs_module_failure_info *")] obs_module_failure_info* error);
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [return: NativeTypeName("bool")]
+    public static extern byte obs_is_core_module([NativeTypeName("obs_module_t *")] obs_module* module);
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [return: NativeTypeName("bool")]
+    public static extern byte obs_is_legacy_module([NativeTypeName("obs_module_t *")] obs_module* module);
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [return: NativeTypeName("bool")]
+    public static extern byte find_core_module([NativeTypeName("struct obs_runtime_module_info *")] obs_runtime_module_info* info, [NativeTypeName("obs_find_module_callback2_t")] delegate* unmanaged[Cdecl]<void*, obs_module_info2*, void> callback, void* data);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern void obs_enum_modules([NativeTypeName("obs_enum_module_callback_t")] delegate* unmanaged[Cdecl]<void*, obs_module*, void> callback, void* param1);
@@ -670,10 +688,12 @@ public static unsafe partial class Obs
     public static extern byte obs_source_removed([NativeTypeName("const obs_source_t *")] obs_source* source);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [Obsolete]
     public static extern void obs_source_set_hidden([NativeTypeName("obs_source_t *")] obs_source* source, [NativeTypeName("bool")] byte hidden);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     [return: NativeTypeName("bool")]
+    [Obsolete]
     public static extern byte obs_source_is_hidden([NativeTypeName("obs_source_t *")] obs_source* source);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -935,6 +955,9 @@ public static unsafe partial class Obs
     public static extern void obs_source_remove_audio_capture_callback([NativeTypeName("obs_source_t *")] obs_source* source, [NativeTypeName("obs_source_audio_capture_t")] delegate* unmanaged[Cdecl]<void*, obs_source*, audio_data*, byte, void> callback, void* param2);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void obs_source_audio_output_capture_device_changed([NativeTypeName("obs_source_t *")] obs_source* source, [NativeTypeName("const char *")] sbyte* device_id);
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern void obs_source_add_caption_callback([NativeTypeName("obs_source_t *")] obs_source* source, [NativeTypeName("obs_source_caption_t")] delegate* unmanaged[Cdecl]<void*, obs_source*, obs_source_cea_708*, void> callback, void* param2);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -955,10 +978,19 @@ public static unsafe partial class Obs
     public static extern obs_deinterlace_field_order obs_source_get_deinterlace_field_order([NativeTypeName("const obs_source_t *")] obs_source* source);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void obs_source_set_monitoring_enabled([NativeTypeName("obs_source_t *")] obs_source* source, [NativeTypeName("bool")] byte enabled);
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [return: NativeTypeName("bool")]
+    public static extern byte obs_source_get_monitoring_enabled([NativeTypeName("const obs_source_t *")] obs_source* source);
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [Obsolete]
     public static extern void obs_source_set_monitoring_type([NativeTypeName("obs_source_t *")] obs_source* source, [NativeTypeName("enum obs_monitoring_type")] obs_monitoring_type type);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     [return: NativeTypeName("enum obs_monitoring_type")]
+    [Obsolete]
     public static extern obs_monitoring_type obs_source_get_monitoring_type([NativeTypeName("const obs_source_t *")] obs_source* source);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -1190,6 +1222,10 @@ public static unsafe partial class Obs
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern void obs_transition_get_size([NativeTypeName("const obs_source_t *")] obs_source* transition, [NativeTypeName("uint32_t *")] uint* cx, [NativeTypeName("uint32_t *")] uint* cy);
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [return: NativeTypeName("bool")]
+    public static extern byte obs_transition_is_active([NativeTypeName("obs_source_t *")] obs_source* transition);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern void obs_transition_enable_fixed([NativeTypeName("obs_source_t *")] obs_source* transition, [NativeTypeName("bool")] byte enable, [NativeTypeName("uint32_t")] uint duration_ms);
@@ -2012,6 +2048,10 @@ public static unsafe partial class Obs
     public static extern nuint obs_encoder_get_mixer_index([NativeTypeName("const obs_encoder_t *")] obs_encoder* encoder);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [return: NativeTypeName("uint32_t")]
+    public static extern uint obs_encoder_get_priming_samples([NativeTypeName("const obs_encoder_t *")] obs_encoder* encoder);
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern void obs_encoder_set_preferred_video_format([NativeTypeName("obs_encoder_t *")] obs_encoder* encoder, [NativeTypeName("enum video_format")] video_format format);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
@@ -2261,6 +2301,14 @@ public static unsafe partial class Obs
     public static extern obs_icon_type obs_source_get_icon_type([NativeTypeName("const char *")] sbyte* id);
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [return: NativeTypeName("const char *")]
+    public static extern sbyte* obs_source_get_dark_icon([NativeTypeName("const char *")] sbyte* id);
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [return: NativeTypeName("const char *")]
+    public static extern sbyte* obs_source_get_light_icon([NativeTypeName("const char *")] sbyte* id);
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     [return: NativeTypeName("obs_canvas_t *")]
     public static extern obs_canvas* obs_get_main_canvas();
 
@@ -2373,6 +2421,10 @@ public static unsafe partial class Obs
 
     [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
     public static extern void obs_canvas_render([NativeTypeName("obs_canvas_t *")] obs_canvas* canvas);
+
+    [DllImport("obs", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [return: NativeTypeName("bool")]
+    public static extern byte obs_canvas_video_active([NativeTypeName("obs_canvas_t *")] obs_canvas* canvas);
 
     [NativeTypeName("#define OBS_SOURCE_FRAME_LINEAR_ALPHA (1 << 0)")]
     public const int OBS_SOURCE_FRAME_LINEAR_ALPHA = (1 << 0);

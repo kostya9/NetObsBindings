@@ -1,4 +1,4 @@
-﻿using System.Runtime.InteropServices;
+using System.Runtime.InteropServices;
 using System.Text;
 using ObsInterop;
 
@@ -28,7 +28,7 @@ public static class ObsPlugin
     }
 
     [UnmanagedCallersOnly(EntryPoint = "obs_module_load", CallConvs = new[] {typeof(System.Runtime.CompilerServices.CallConvCdecl)})]
-    public static unsafe bool ModuleLoad()
+    public static unsafe byte ModuleLoad()
     {
         Log("Loaded!");
         
@@ -37,7 +37,7 @@ public static class ObsPlugin
         Log($"Current profile path = {name}");
         ObsBmem.bfree(profilePath);
         
-        return true;
+        return 1;
     }
 
     private static unsafe void Log(string text)

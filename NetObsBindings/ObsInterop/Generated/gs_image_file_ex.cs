@@ -1,6 +1,6 @@
 namespace ObsInterop;
 
-public unsafe partial struct gs_image_file
+public unsafe partial struct gs_image_file_ex
 {
     [NativeTypeName("gs_texture_t *")]
     public gs_texture* texture;
@@ -23,16 +23,8 @@ public unsafe partial struct gs_image_file
     [NativeTypeName("bool")]
     public byte loaded;
 
-    public gif_animation gif;
-
-    [NativeTypeName("uint8_t *")]
-    public byte* gif_data;
-
-    [NativeTypeName("uint8_t **")]
-    public byte** animation_frame_cache;
-
-    [NativeTypeName("uint8_t *")]
-    public byte* animation_frame_data;
+    [NativeTypeName("struct gs_image_file_internal *")]
+    public gs_image_file_internal* @internal;
 
     [NativeTypeName("uint64_t")]
     public ulong cur_time;
@@ -41,10 +33,19 @@ public unsafe partial struct gs_image_file
 
     public int cur_loop;
 
-    public int last_decoded_frame;
-
     [NativeTypeName("uint8_t *")]
     public byte* texture_data;
 
-    public gif_bitmap_callback_vt bitmap_callbacks;
+    [NativeTypeName("uint64_t")]
+    public ulong mem_usage;
+
+    [NativeTypeName("enum gs_image_alpha_mode")]
+    public gs_image_alpha_mode alpha_mode;
+
+    [NativeTypeName("enum gs_color_space")]
+    public gs_color_space space;
+
+    public partial struct gs_image_file_internal
+    {
+    }
 }

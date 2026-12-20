@@ -329,6 +329,20 @@ public static unsafe partial class ObsFrontendApi
     [return: NativeTypeName("bool")]
     public static extern byte obs_frontend_remove_canvas([NativeTypeName("obs_canvas_t *")] obs_canvas* canvas);
 
+    [DllImport("obs-frontend-api", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void obs_frontend_copy_sceneitem([NativeTypeName("obs_sceneitem_t *")] obs_scene_item* item);
+
+    [DllImport("obs-frontend-api", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [return: NativeTypeName("bool")]
+    public static extern byte obs_frontend_can_paste_sceneitem([NativeTypeName("bool")] byte duplicate);
+
+    [DllImport("obs-frontend-api", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    public static extern void obs_frontend_paste_sceneitem([NativeTypeName("obs_scene_t *")] obs_scene* scene, [NativeTypeName("bool")] byte duplicate);
+
+    [DllImport("obs-frontend-api", CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [return: NativeTypeName("bool")]
+    public static extern byte obs_frontend_is_safe_mode_enabled();
+
     [NativeTypeName("#define DARRAY_INVALID ((size_t)-1)")]
     public static readonly nuint DARRAY_INVALID = unchecked((nuint)(-1));
 }

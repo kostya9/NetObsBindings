@@ -4,10 +4,10 @@
 
 NetObsBindings is a library that provides .NET bindings for Open Broadcaster Software (OBS).
 
-These bindings are generated from the OBS repository, specifically [libobs](https://github.com/obsproject/obs-studio/tree/master/libobs) and [obs-frontend](https://github.com/obsproject/obs-studio/tree/master/UI/obs-frontend-api) projects.
+These bindings are generated from the OBS repository, specifically [libobs](https://github.com/obsproject/obs-studio/tree/master/libobs) and the [frontend API](https://github.com/obsproject/obs-studio/tree/master/frontend/api).
 
 The approach taken is to generate a static class per header file via [ClangSharp](https://github.com/dotnet/ClangSharp) generator.
-This means, that, for example, you could find functions exported from the [obs-service.h](https://github.com/obsproject/obs-studio/blob/master/libobs/obs-service.h) file in the [ObsService](https://github.com/kostya9/NetObsBindings/blob/main/NetObsBindings/ObsInterop/ObsService.cs) C# class.
+This means, that, for example, you could find functions exported from the [obs-service.h](https://github.com/obsproject/obs-studio/blob/master/libobs/obs-service.h) file in the [ObsService](./NetObsBindings/ObsInterop/Generated/ObsService.cs) C# class.
 
 ## How to use these bindings?
 
@@ -35,12 +35,12 @@ Plugins made using this library:
 
 ## How to generate bindings locally?
 
-In order to generate bindings locally, please use the [build.ps1](https://github.com/kostya9/NetObsBindings/blob/main/build.ps1) script. Make sure that you have ClangSharpPInvokeGenerator dotnet tool installed.
+To regenerate the bindings on Windows, run [build.ps1](./build.ps1) with Git and the ClangSharpPInvokeGenerator .NET tool installed. The generated bindings can also be built on Linux; Linux regeneration is not currently verified.
 
 This script will:
 1. Clone the OBS repository
 2. Generate bindings for all required modules
-3. Insert the version of the OBS library to [Obs.Version.cs](https://github.com/kostya9/NetObsBindings/blob/main/NetObsBindings/Obs.Version.cs) file.
+3. Insert the version of the OBS library to [Obs.Version.cs](./NetObsBindings/Obs.Version.cs) file.
 
 NB: to change the OBS version - modify the $GitTag variable in the ./init_obs.ps1 script. Also please update the package version to indicate the OBS version that it is generated from.
 E.g. 30.0.2.0 means that the bindings were generated from the OBS version 30.0.2.
