@@ -3,7 +3,8 @@ name: release
 on:
   push:
     branches: [main]
-    paths: ["NetObsBindings/**"]
+    paths: ["NetObsBindings/**", ".github/workflows/publish.yml"]
+  workflow_dispatch:
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -34,4 +35,4 @@ jobs:
           user: kostya9
 
       - name: Publish to nuget
-        run: dotnet nuget push publish/*.nupkg -k ${{ steps.nuget-login.outputs.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json
+        run: dotnet nuget push publish/*.nupkg -k ${{ steps.nuget-login.outputs.NUGET_API_KEY }} -s https://api.nuget.org/v3/index.json --skip-duplicate
